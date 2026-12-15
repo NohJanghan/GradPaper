@@ -5,7 +5,7 @@ inference overhead 없이 3D prior를 주입하지만, 효과적인 전이를 �
 본 논문은 VLN-CE에서 geometry feature distillation의 세 가지 설계 요인으로 feed-forward 및
 recurrent 모델 간 teacher selection, bidirectional 및 causal teacher를 비교하는
 information flow directionality, 그리고 navigation history의 temporal stride를 평가한다.
-실험 결과 세 가지 발견이 도출하였다. 첫째, 표준 final-layer distillation 환경에서 final layer로부터
+실험 결과 세 가지 주요 결과를 얻었다. 첫째, 표준 final-layer distillation 환경에서 final layer로부터
 geometry를 직접 디코딩하는 Pi3는 non-distilled baseline을 크게 상회한 반면, DPT-based 모델들은
 미미한 이득에 그치거나 negative transfer를 보였으며, 이는 decoding head와 distillation target 간의 정합성이
 핵심적임을 보여준다. 둘째, bidirectional 및 causal 변형 간에는 일관된 우위가 나타나지 않아 attention directionality가
