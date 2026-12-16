@@ -74,7 +74,30 @@ We report four primary metrics: Success Rate (SR), Success weighted by Path Leng
 
 Tables~\ref{tab:r2r_teachers} and~\ref{tab:rxr_teachers} compare R2R-CE and RxR-CE performance across different teacher models under the same feature distillation pipeline. On R2R-CE, distilling from Pi3 yields the largest gains across every metric over the non-distilled baseline, improving SR by 5.06 percentage points and SPL by 5.05 percentage points. On RxR-CE as well, Pi3 outperforms the baseline on all metrics, raising nDTW by 0.51 percentage points. By contrast, distilling from VGGT, DA3, or CUT3R produces only marginal improvements on R2R-CE and degrades nDTW below the baseline on RxR-CE.
 
-This disparity likely stems from the degree of alignment between each teacher's prediction head and the distillation target location. Because Pi3 performs dense prediction directly from the outputs of its last two backbone blocks, it is structurally well-matched to the standard distillation objective that supervises late-layer features. Conversely, VGGT, DA3, and CUT3R are trained to decode geometry through a DPT head that aggregates features across multiple intermediate layers. Consequently, 3D geometric cues may not be sufficiently concentrated in the terminal backbone layers alone, implying that conventional final-layer distillation fails to fully harness the representational capacity of DPT-head-based teachers.
+One explanation for this disparity is that the standard distillation targets capture different subsets of the features used for dense prediction. Pi3 decodes geometry from its terminal backbone outputs, whereas DPT-based models such as VGGT, DA3, and CUT3R aggregate features across multiple intermediate layers. Distilling only the final VGGT layer may therefore omit information useful for navigation.
+
+\textbf{Effect of target layer selection in VGGT.} To examine this hypothesis, we additionally distill features from the four backbone layers used by VGGT's DPT head(layer 4, 11, 17, 23). Following Section~\ref{sec:alignment}, we project the same 24th-layer student features to each teacher representation using independent 2-layer MLPs and average the resulting KD losses. Table~\ref{tab:vggt_targets} compares this variant with standard final-layer distillation.
+
+\begin{table}[t]
+    \centering
+    \caption{Effect of distillation target selection in VGGT on R2R-CE and RxR-CE.}
+    \label{tab:vggt_targets}
+    \resizebox{\linewidth}{!}{%
+        \begin{tabular}{llccccc}
+            \toprule
+            Benchmark & VGGT targets & SR (\%) $\uparrow$ & SPL (\%) $\uparrow$ & OSR (\%) $\uparrow$ & NE (m) $\downarrow$ & nDTW (\%) $\uparrow$ \\
+            \midrule
+            R2R-CE & Final layer & 36.81 & 31.99 & 48.56 & 7.44 & — \\
+            R2R-CE & All four DPT inputs & \textbf{41.22} & \textbf{36.21} & \textbf{54.27} & \textbf{7.08} & — \\
+            \midrule
+            RxR-CE & Final layer & \textbf{43.01} & 34.39 & 55.82 & \textbf{7.52} & 53.00 \\
+            RxR-CE & All four DPT inputs & 42.60 & \textbf{34.71} & \textbf{55.85} & 7.54 & \textbf{53.50} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+On R2R-CE, multi-layer distillation boosts VGGT over final-layer distillation, raising SR by 4.41 percentage points (to 41.22\%), SPL by 4.22 percentage points (to 36.21\%), and OSR by 5.71 percentage points (to 54.27\%), while reducing NE from 7.44 m to 7.08 m, nearly matching Pi3 in SR (41.49\%) and SPL (36.45\%). On RxR-CE, multi-layer distillation raises nDTW by 0.50 percentage points (to 53.50\%, surpassing the 53.36\% baseline) and improves SPL to 34.71\%, eliminating the nDTW negative transfer observed in final-layer VGGT. However, RxR-CE SR slightly drops from 43.01\% to 42.60\% with NE increasing to 7.54 m, and a clear gap to Pi3 persists across RxR-CE metrics as well as R2R-CE NE. These results suggest that target-head alignment is an important factor for DPT-based teachers, while also showing that it does not fully account for Pi3's remaining advantage on long-horizon navigation.
 
 \section{Impact of Information Flow Directionality}
 \label{sec:exp_direction}
