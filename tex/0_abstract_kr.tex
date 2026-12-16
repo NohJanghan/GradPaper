@@ -8,9 +8,10 @@ information flow directionality, 그리고 navigation history의 temporal stride
 실험 결과 세 가지 주요 결과를 얻었다. 첫째, 표준 final-layer distillation 환경에서 final layer로부터
 geometry를 직접 디코딩하는 Pi3는 non-distilled baseline을 크게 상회한 반면, DPT-based 모델들은
 미미한 이득에 그치거나 negative transfer를 보였으며, 이는 decoding head와 distillation target 간의 정합성이
-핵심적임을 보여준다. 둘째, bidirectional 및 causal 변형 간에는 일관된 우위가 나타나지 않아 attention directionality가
+핵심적임을 보여준다. VGGT distillation을 네 개의 DPT input layer 전체로 확장하면 R2R-CE에서 Pi3와의
+격차를 대부분 좁히고 RxR-CE nDTW를 회복하여, 이러한 정합성 효과를 실증적으로 뒷받침한다.
+둘째, bidirectional 및 causal 변형 간에는 일관된 우위가 나타나지 않아 attention directionality가
 주요 병목이 아님을 시사한다. 셋째, 더 넓은 temporal stride는 더 긴 history를 통해 전반적인 성능을 향상시키지만,
 넓은 stride에서는 visual overlap 감소로 인해 distillation 이득이 축소된다.
 종합하면 target representation alignment와 temporal context가 attention directionality보다
-더 큰 영향을 미치며, 이는 DPT-based teacher를 위한 multi-layer distillation과 decoupled stride 설계의 동기를 제공한다.
-
+더 큰 영향을 미치며, 이는 DPT-based teacher를 위한 더 폭넓은 multi-layer distillation과 decoupled stride 설계의 동기를 제공한다.
