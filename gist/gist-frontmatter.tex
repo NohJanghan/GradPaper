@@ -2,13 +2,6 @@
 
 \AtBeginDocument{\make@covertitle}
 
-\newcommand{\gist@collegeclause}{%
-  \ifx\@college\@@@@undefined@@@@
-  \else
-    \@college. %
-  \fi
-}
-
 \newcommand{\make@covertitle}{
   \ifx\@korean\@@@@undefined@@@@
     \def\contentsnamen{List of Contents}
@@ -322,7 +315,7 @@
     \hbox{\parbox[t]{2cm}{\strut\@abstractdegree\\\@studentid}\advance\linewidth by-2cm
       \hspace{1mm}
       \parbox[t]{132mm}{\@ename\ (\@korname). {\maketitlebreaknotwork \@etitle\ (\@ktitle).}
-        \gist@collegeclause \@edept.
+        \@edept\ifx\@college\@@@@undefined@@@@\else, \@college\fi.
         \@coveryear. \@npages{p}. Advisor: Prof. \@advisor \ifx\@coadvisor\@@@@undefined@@@@
         \else, \@coadvisor\fi.}}}
   \vskip4cm
